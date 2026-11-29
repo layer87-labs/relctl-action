@@ -1,9 +1,15 @@
 name: CI
 
+# Markdown-only changes do not run the workflow. No branch protection or ruleset
+# requires these checks, so skipped runs block nothing.
 on:
   pull_request:
+    paths-ignore:
+      - "**/*.md"
   push:
     branches: [main]
+    paths-ignore:
+      - "**/*.md"
 
 permissions:
   contents: read
